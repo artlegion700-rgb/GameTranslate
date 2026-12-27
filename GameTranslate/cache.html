@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru">
+<head><meta charset="utf-8"><title>Мой словарь · Перевод игр</title>
+<link rel="stylesheet" href="style.css"></head>
+<body class="options">
+<header><div class="brand"><img alt="" src="icon48.png" width="44" height="44"><h1>Мой словарь</h1></div><span class="badge on" id="count">Локальный кэш</span></header>
+<main>
+<section class="box">
+<h2>Словарь на этом компьютере</h2>
+<p class="dim">В резервной копии хранятся фразы, переводы и ваши правки. Она может содержать пути к играм, адреса сайтов и названия сцен. Очистка кэша сохраняет ваши правки.</p>
+<div class="tools">
+<button id="save" class="primary">Экспорт JSON</button>
+<button id="open">Импорт JSON</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<button class="danger" id="clear">Очистить кэш</button>
+</div>
+<p role="status" id="notice"></p>
+</section>
+<section class="box">
+<h2>Проверка Google Translate</h2>
+<p class="dim">Кнопка отправит в Google две тестовые фразы на английском. Для перевода на английский используются две русские фразы. Тексты игр и словарь в проверке не участвуют.</p>
+<label>Язык перевода <select id="probeTo"></select></label>
+<button id="probe">Проверить Google</button>
+<p id="probeResult" role="status" hidden></p>
+</section>
+<section class="box">
+<h2>Исправить перевод</h2>
+<p class="dim">Для правки в одной игре нажмите Alt и правую кнопку мыши на фразе в игре. Здесь новые правки действуют во всех играх. Для сохранения нажмите Enter. Кнопка × удаляет запись или снимает правку.</p>
+<details>
+  <summary>Добавить свою фразу для всех игр</summary>
+  <form id="addForm" class="newRule">
+    <label>Язык оригинала<select id="addLang"></select></label>
+    <label>Язык перевода<select id="addTo"></select></label>
+    <label>Оригинал<input id="addSource" maxlength="3200" required placeholder="Lounge"></label>
+    <label>Перевод<input id="addValue" maxlength="16000" required placeholder="Гостиная"></label>
+    <button class="primary" type="submit">Добавить</button>
+  </form>
+</details>
+<input aria-label="Поиск по словарю" type="search" id="search" placeholder="Найти оригинал или перевод…" autocomplete="off">
+<label>Языковая пара <select id="pairFilter"></select></label>
+<label class="editFilter"><input type="checkbox" id="onlyEdits"> Только мои правки</label>
+<div class="dim" id="caption"></div>
+<div id="results"></div>
+</section>
+</main>
+<script src="shared.js"></script><script src="cache.js"></script>
+</body></html>

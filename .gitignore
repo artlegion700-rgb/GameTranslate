@@ -1,0 +1,13 @@
+*.log
+*.zip
+*.crx
+*.pem
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+# Local dictionaries may contain file paths and game text.
+/*.json
+!/Demo-ru.json
+!/Demo-de.json

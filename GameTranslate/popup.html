@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><title>Перевод игр</title>
+<link rel="stylesheet" href="style.css">
+</head><body class="popup">
+<header>
+  <div class="brand"><img src="icon48.png" width="36" height="36" alt=""><h1>Перевод игр</h1></div>
+  <span class="badge" id="state">Проверка</span>
+</header>
+<main id="main">
+<div class="file" id="file">Выберите вкладку с игрой</div>
+<p class="notice" id="hint" hidden role="status"></p>
+<div class="panel">
+  <div id="frameBox" hidden>
+    <label for="frame">Где переводить</label>
+    <select id="frame"></select>
+    <p id="frameNote" class="frameNote"></p>
+  </div>
+  <div class="pair">
+    <label>Язык игры<select id="lang"></select></label>
+    <button id="swap" type="button" aria-label="Поменять языки местами" title="Поменять языки местами">⇄</button>
+    <label>Язык перевода<select id="to"></select></label>
+  </div>
+  <label for="mode">Перевод новых фраз</label>
+  <select id="mode">
+    <option value="google">Google Translate</option>
+    <option value="device">На устройстве</option>
+    <option value="cache">Только кэш</option>
+  </select>
+  <p class="note" id="note">Google получит только фразы, которых ещё нет в вашем словаре.</p>
+  <div class="actions">
+    <button class="primary" id="start" disabled>Включить перевод</button>
+    <button id="stop" hidden>Выключить</button>
+  </div>
+</div>
+<section class="stats">
+  <div><b id="hits">0</b>Из кэша</div>
+  <div><b id="fresh">0</b>Новых</div>
+  <div><b id="waiting">0</b>В очереди</div>
+</section>
+<button id="edit" hidden>Исправить перевод <span>Alt + ПКМ</span></button>
+<p id="error" class="notice" hidden role="alert"></p>
+</main>
+<main id="editor" hidden>
+  <div class="subhead"><button id="back" class="text">← Назад</button><h2>Исправить перевод</h2></div>
+  <div id="editPair" class="dim"></div>
+  <section id="listPanel">
+    <label for="filter">Фразы на экране</label>
+    <input id="filter" type="search" placeholder="Например, бильярд или Pool" autocomplete="off">
+    <p class="dim" id="matches" role="status"></p>
+    <div id="phrases"></div>
+  </section>
+  <section class="panel" id="formPanel" hidden>
+    <div class="label">Оригинал</div><div id="source"></div>
+    <label for="translation">Ваш перевод</label>
+    <textarea id="translation" rows="3" maxlength="16000" spellcheck="true"></textarea>
+    <label for="scope">Где применять</label>
+    <select id="scope">
+      <option value="game">В этой игре</option>
+      <option id="sceneOption" value="scene">Только в этой сцене</option>
+      <option value="all">Во всех играх</option>
+    </select>
+    <p id="priority" class="frameNote"></p>
+    <div class="actions">
+      <button class="primary" id="commit">Сохранить</button>
+      <button id="resetEdit">Снять правку</button>
+    </div>
+  </section>
+  <p id="editMessage" role="status"></p>
+</main>
+<footer><button id="dict" class="text">Мой словарь ↗</button><span id="size">Локальный кэш</span></footer>
+<script src="shared.js"></script>
+<script src="web.js"></script>
+<script src="popup.js"></script>
+</body></html>

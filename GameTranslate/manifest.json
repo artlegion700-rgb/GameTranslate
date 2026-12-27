@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Перевод игр • Локальный кэш",
+  "description": "Перевод HTML-игр с компьютера и на сайтах. Хранит словарь и ваши правки на этом устройстве.",
+  "version": "0.3.0",
+  "minimum_chrome_version": "130",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    { "matches": ["file:///*"], "js": ["game.js"], "run_at": "document_idle" }
+  ],
+  "action": {
+    "default_title": "Перевод игр",
+    "default_popup": "popup.html"
+  },
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "options_ui": { "page": "cache.html", "open_in_tab": true }
+}

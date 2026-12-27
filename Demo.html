@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Silent Lighthouse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101e26;color:#f6f0dc;font:19px/1.65 Georgia,serif}
+main{width:min(720px,92vw);margin:5vh auto 50px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font:15px/1.5 "Segoe UI",sans-serif;color:#bdd2ca}
+header{margin-bottom:20px}
+header strong{letter-spacing:.13em;text-transform:uppercase;font-size:13px;font-weight:600}
+.balance{display:flex;align-items:center;gap:8px}
+.tooltip{position:relative;text-align:center;border:1px solid #799991;border-radius:50%;width:21px;line-height:19px;cursor:help}
+.tooltip [role=tooltip]{display:none;position:absolute;right:0;top:100%;width:min(270px,75vw);text-align:left;background:#1a3039;border:1px solid #799991;color:#f6f0dc;border-radius:8px;padding:10px 14px}
+.tooltip:hover [role=tooltip],.tooltip:focus [role=tooltip]{display:block}
+svg{display:block;width:100%;height:auto;border-radius:12px}
+h1{font-size:clamp(28px,6vw,43px);font-weight:normal;line-height:1.15;margin:28px 0 16px}
+#scene p{margin:0 0 20px}
+nav{display:grid;gap:10px}
+button{color:#f9ddad;text-align:left;background:#1a3039;border:1px solid #3b555a;border-radius:9px;padding:13px 19px;font:17px/1.35 "Segoe UI",sans-serif;cursor:pointer}
+button:hover,button:focus-visible{background:#2c494f;border-color:#f9ddad}
+button:before{content:'›';margin-right:12px;color:#edbd82}
+footer{border-top:1px solid #3b555a;margin-top:26px;padding-top:16px}
+footer button{padding:9px 16px;font-size:15px}
+</style></head>
+<body><main>
+<header><strong>The Silent Lighthouse</strong><span class="balance"><span id="gold">Gold: 10</span>
+<span class="tooltip" tabindex="0" aria-describedby="hint">?<span role="tooltip" id="hint">Look for coins between the stones on the shore.</span></span></span></header>
+<svg viewBox="0 0 720 177" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b344c"/><stop offset="1" stop-color="#bd8279"/></linearGradient><linearGradient id="ray"><stop stop-color="#ffce88" stop-opacity="0"/><stop offset="1" stop-color="#ffe2a1" stop-opacity=".85"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h720v177H0z"/><circle fill="#fee3b2" cx="157" cy="72" r="34"/>
+<path fill="#33465a" d="M0 78l68 14 53 24 96-12 70-18 60 14 80-4 86 13 207-50v86H0"/>
+<path fill="#223f4c" d="M0 114h720v63H0z"/>
+<path stroke="#b69584" stroke-linecap="round" stroke-width="2" d="M104 120h102m-66 6h97m-165 8h90m17 5h20m-92 10h108m-94 10h54m-97 8h95"/>
+<path d="M0 0L536 48L536 56L0 110Z" fill="url(#ray)"/>
+<path fill="#112830" d="M365 177l44-23 42-9 49-33 41-9 34 8 63-21 82 20v67z"/>
+<path fill="#eac6a0" d="M534 55h15l8 57-31 6z"/><path fill="#905b51" d="M531 77l21-5 2 13-25 6z"/>
+<path fill="#1e303b" d="M525 55h32v6h-32zM527 43l14-11 14 11zM539 96h6v17h-6z"/>
+<path fill="#ffdd89" d="M534 44h15v11h-15z"/><path d="M250 41l8 4 9-6m28 17 6 3 6-4" fill="none" stroke="#1b344c" stroke-width="2"/>
+</svg>
+<section id="scene"></section>
+<footer><span id="turn">Turn: 1</span><button id="restart" title="Return to the pier with ten coins.">Start again</button></footer>
+</main>
+<script>
+const story=[
+  ['A light in the fog','The lighthouse has been empty for seven years. Tonight, a light is burning in its highest window. A brass key lies on the pier.',['Take the key',1],['Follow the shore',2]],
+  ['The locked door','The key turns easily. A letter on the table is addressed to you. The ink is still wet.',['Read the letter',3],['Return to the pier',0]],
+  ['Footprints in the sand','Two sets of footprints lead to the water. Only one comes back. You find a coin between the stones.',['Return to the pier',0],['Climb the stairs',1]],
+  ['A warning','The note is short. If the light goes out, leave before the next wave. Above you, a window slams shut.',['Return to the pier',0],['Follow the shore',2]]
+];
+let turns=0,coins=10;
+function show(i){
+  if(i===2)coins++;
+  const [title,body,...choices]=story[i];
+  const h=document.createElement('h1'), p=document.createElement('p'), nav=document.createElement('nav');
+  h.textContent=title;p.textContent=body;
+  for(const [text,next] of choices){const btn=document.createElement('button');btn.textContent=text;btn.onclick=()=>show(next);nav.append(btn);}
+  document.getElementById('scene').replaceChildren(h,p,nav);
+  document.getElementById('gold').firstChild.data='Gold: '+coins;
+  document.getElementById('turn').firstChild.data='Turn: '+(++turns);
+}
+document.getElementById('restart').onclick=()=>{turns=0;coins=10;show(0);};
+show(0);
+</script></body></html>

@@ -1,0 +1,101 @@
+{
+  "format": "GameTranslate-pairs-1",
+  "rows": [
+    [
+      "en>de",
+      "The Silent Lighthouse",
+      "Der stille Leuchtturm"
+    ],
+    [
+      "en>de",
+      "Gold",
+      "Gold"
+    ],
+    [
+      "en>de",
+      "Look for coins between the stones on the shore.",
+      "Suche am Ufer zwischen den Steinen nach Münzen."
+    ],
+    [
+      "en>de",
+      "Return to the pier with ten coins.",
+      "Mit zehn Münzen zum Steg zurückkehren."
+    ],
+    [
+      "en>de",
+      "Turn",
+      "Zug"
+    ],
+    [
+      "en>de",
+      "Start again",
+      "Neu beginnen"
+    ],
+    [
+      "en>de",
+      "A light in the fog",
+      "Ein Licht im Nebel"
+    ],
+    [
+      "en>de",
+      "The lighthouse has been empty for seven years. Tonight, a light is burning in its highest window. A brass key lies on the pier.",
+      "Der Leuchtturm steht seit sieben Jahren leer. Heute Nacht brennt im obersten Fenster ein Licht. Auf dem Steg liegt ein Messingschlüssel."
+    ],
+    [
+      "en>de",
+      "Take the key",
+      "Den Schlüssel nehmen"
+    ],
+    [
+      "en>de",
+      "Follow the shore",
+      "Am Ufer entlanggehen"
+    ],
+    [
+      "en>de",
+      "The locked door",
+      "Die verschlossene Tür"
+    ],
+    [
+      "en>de",
+      "The key turns easily. A letter on the table is addressed to you. The ink is still wet.",
+      "Der Schlüssel lässt sich leicht drehen. Auf dem Tisch liegt ein Brief an dich. Die Tinte ist noch feucht."
+    ],
+    [
+      "en>de",
+      "Read the letter",
+      "Den Brief lesen"
+    ],
+    [
+      "en>de",
+      "Return to the pier",
+      "Zum Steg zurückkehren"
+    ],
+    [
+      "en>de",
+      "Footprints in the sand",
+      "Spuren im Sand"
+    ],
+    [
+      "en>de",
+      "Two sets of footprints lead to the water. Only one comes back. You find a coin between the stones.",
+      "Zwei Fußspuren führen zum Wasser. Nur eine führt zurück. Zwischen den Steinen findest du eine Münze."
+    ],
+    [
+      "en>de",
+      "Climb the stairs",
+      "Die Treppe hinaufsteigen"
+    ],
+    [
+      "en>de",
+      "A warning",
+      "Eine Warnung"
+    ],
+    [
+      "en>de",
+      "The note is short. If the light goes out, leave before the next wave. Above you, a window slams shut.",
+      "Auf dem Zettel steht nur ein Satz. Wenn das Licht erlischt, geh vor der nächsten Welle. Über dir schlägt ein Fenster zu."
+    ]
+  ],
+  "edits": []
+}

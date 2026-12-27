@@ -11,3 +11,5 @@ Thumbs.db
 /*.json
 !/Demo-ru.json
 !/Demo-de.json
+
+/dist/
